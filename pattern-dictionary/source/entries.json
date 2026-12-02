@@ -1,6 +1,6 @@
 {
   "title": "BlueLagooon常见题目模式字典+图灵奖速查表",
-  "date": "2026-10-16",
+  "date": "2026-12-02",
   "version": "单列可读版",
   "sections": [
     {
@@ -484,22 +484,25 @@
     {
       "id": "D09",
       "title": "区间加＋最大子段和",
-      "text": "区间统一加后要查询最大非空子段和，只保存 len、sum、最大前缀／后缀／子段和是不够的。$[-2,1,-2,1]$ 与 $[-1,-1,-1,1]$ 的这份摘要相同，但整体加 1 后，答案分别为 3、2。因此不能直接懒更新这份摘要。这个反例没有给出一般算法的下界。",
+      "text": "区间统一加后要查询最大非空子段和，只保存 len、sum、最大前缀／后缀／子段和是不够的。$[-2,1,-2,1]$ 与 $[-1,-1,-1,1]$ 的这份摘要相同，但整体加 1 后，答案分别为 3、2。因此不能直接懒更新这份摘要。主书 KTT.h 另存获胜子段的长度及其保持最优的增量区间。整段加法在区间内可直接更新，越界则下推重算。查询 $O(\\log n)$；全部增量非负时，$m$ 次修改总计 $O((n+m)\\log^3 n)$；正负交替时单次修改最坏 $O(n)$。",
       "section": "D",
-      "sources": [],
+      "sources": [
+        "KTT"
+      ],
       "legacy_id": null,
       "previous_id": "D09",
       "keywords": [
         "整体加",
         "最大子段和",
         "摘要不够",
-        "懒标记失效"
+        "懒标记失效",
+        "KTT"
       ],
       "highlights": [
         "最大非空子段和",
         "摘要相同",
         "不能直接懒更新",
-        "没有给出一般算法的下界"
+        "正负交替时单次修改最坏"
       ]
     },
     {
@@ -4460,6 +4463,12 @@
       "title": "Bruce Sagan：Ferrers 棋盘车放置乘积公式，取 m=1、x=0 的特例",
       "url": "https://users.math.msu.edu/users/bsagan/Slides/rooks.pdf",
       "detail": ""
+    },
+    {
+      "id": "KTT",
+      "title": "区间加与最大非空子段和（KTT）",
+      "url": "https://github.com/luanmenglei/BlueLagoonAlgoBook/blob/main/content/data-structures/KTT.h",
+      "detail": "主书实现与接口；参考李白天《浅谈函数最值的动态维护》4.2.1。"
     }
   ],
   "scope": {

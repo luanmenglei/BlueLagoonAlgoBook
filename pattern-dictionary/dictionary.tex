@@ -10,7 +10,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\scriptsize BlueLagooon 常见题目模式字典}
 \fancyhead[R]{\scriptsize 图灵奖速查表 · 单列阅读版}
-\fancyfoot[L]{\scriptsize 2026-10-16 · 157 条 · M D N C Q I}
+\fancyfoot[L]{\scriptsize 2026-12-02 · 157 条 · M D N C Q I}
 \fancyfoot[R]{\scriptsize\thepage\,/\,\pageref*{LastPage}}
 \renewcommand{\headrulewidth}{.35pt}
 \raggedbottom
@@ -286,7 +286,7 @@
 \pdfbookmark[1]{D08 区间开方＋点赋值＋区间和}{D08}
 \entry{\phantomsection\label{D08}D08}{区间开方＋点赋值＋区间和}{区间开方 · 快速收敛 · 点赋值 · 势能}{非负整数数组要支持区间\textbf{向下取整}平方根、点赋值和区间和。节点保存 sum、max，遇 \(max\le1\) 就跳过整段，因为这些值\textbf{已经稳定}。\(q\) 次操作含 \(p\) 次点赋值、\textbf{初值与赋值均不超} \(A\ge4\) 时，总计 \(O((q+(n+p)\log\log A)\log n)\)。这个界\textbf{不包含任意区间增大}。}
 \pdfbookmark[1]{D09 区间加＋最大子段和}{D09}
-\entry{\phantomsection\label{D09}D09}{区间加＋最大子段和}{整体加 · 最大子段和 · 摘要不够 · 懒标记失效}{区间统一加后要查询\textbf{最大非空子段和}，只保存 len、sum、最大前缀／后缀／子段和是不够的。\([-2,1,-2,1]\) 与 \([-1,-1,-1,1]\) 的这份\textbf{摘要相同}，但整体加 1 后，答案分别为 3、2。因此\textbf{不能直接懒更新}这份摘要。这个反例\textbf{没有给出一般算法的下界}。}
+\entry{\phantomsection\label{D09}D09}{区间加＋最大子段和}{整体加 · 最大子段和 · 摘要不够 · 懒标记失效 · KTT}{区间统一加后要查询\textbf{最大非空子段和}，只保存 len、sum、最大前缀／后缀／子段和是不够的。\([-2,1,-2,1]\) 与 \([-1,-1,-1,1]\) 的这份\textbf{摘要相同}，但整体加 1 后，答案分别为 3、2。因此\textbf{不能直接懒更新}这份摘要。主书 KTT.h 另存获胜子段的长度及其保持最优的增量区间。整段加法在区间内可直接更新，越界则下推重算。查询 \(O(\log n)\)；全部增量非负时，\(m\) 次修改总计 \(O((n+m)\log^3 n)\)；\textbf{正负交替时单次修改最坏} \(O(n)\)。}
 \pdfbookmark[1]{D10 区间赋值／取负＋最大子段和}{D10}
 \entry{\phantomsection\label{D10}D10}{区间赋值／取负＋最大子段和}{整体取负 · 区间赋值 · 最大子段和 · 正负交换}{区间可以赋值、取负，并查询最大\textbf{非空}子段和。节点保存 len、sum，以及最大／最小\textbf{非空}前缀、后缀、子段和。取负时把最大、最小值\textbf{取负后交换}，赋值时按长度和新值重算，每次 \(O(\log n)\)、空间 \(O(n)\)。\textbf{统一加法不能照搬}此法，\textbf{允许空子段}时也须统一修改摘要定义。}
 \pdfbookmark[1]{D11 区间括号互换＋合法性}{D11}

@@ -51,8 +51,10 @@ LaTeX 组织参考 [KACTL 的维护说明](https://github.com/kth-competitive-pr
 | `data-structures/Cartesian.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/Centroid.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/DSU.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
+| `data-structures/DynamicBitset.h` | BlueLagoon | 分字存储、跨字移位与置位枚举 | CC0-1.0 |
 | `data-structures/Fenwick.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/HLD.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
+| `data-structures/KTT.h` | BlueLagoon | 李白天《浅谈函数最值的动态维护》4.2.1；自行实现 | CC0-1.0 |
 | `data-structures/LCT.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/LiChao.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/LineContainer.h` | Simon Lindholm; BlueLagoon adaptation | [kactl](https://github.com/kth-competitive-programming/kactl/blob/27faa89f9b47e5fa4578eadea6122b59da544052/content/data-structures/LineContainer.h) | CC0 |
@@ -104,8 +106,11 @@ LaTeX 组织参考 [KACTL 的维护说明](https://github.com/kth-competitive-pr
 | `graph/DynamicConnectivity.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `graph/EulerWalk.h` | Simon Lindholm; BlueLagoon adaptation | [kactl](https://github.com/kth-competitive-programming/kactl/blob/27faa89f9b47e5fa4578eadea6122b59da544052/content/graph/EulerWalk.h) | CC0 |
 | `graph/GlobalMinCut.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
+| `graph/Kruskal.h` | BlueLagoon | Kruskal 最小生成森林 | CC0-1.0 |
 | `graph/SCC.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
+| `graph/SignedShortestPaths.h` | BlueLagoon | Bellman–Ford 与 Floyd–Warshall | CC0-1.0 |
 | `graph/ShortestPath.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
+| `graph/TopoSort.h` | BlueLagoon | Kahn 拓扑排序 | CC0-1.0 |
 | `graph/TreeIsomorphism.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `graph/TwoSat.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `number-theory/Binomial.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |

@@ -3,7 +3,7 @@
  * @brief 生成线性数量的候选边，配合 Kruskal 求点集曼哈顿距离 MST。
  * @note 0-based 整数点，可重复；返回 (距离,u,v)，至多4n条。对结果跑 Kruskal 得完整图 Manhattan MST。坐标变换、距离、比较中间值不得溢出
  * i64。
- * @usage `auto ed=manhattanMST(points);`；ed 元素为 (距离,u,v)，再按距离排序跑 Kruskal。
+ * @usage 另引入 graph/Kruskal.h，调用 kruskal(points.size(), manhattanMST(points)) 得总权和候选边下标。
  * @time O(n log n)
  * @depends contest/Base.h, geometry/Point.h
  * @author chilli, Takanori MAEHARA; BlueLagoon adaptation

@@ -232,6 +232,8 @@
 
 - V6R17 [Bruce Sagan：Ferrers 棋盘车放置乘积公式，取 m=1、x=0 的特例](https://users.math.msu.edu/users/bsagan/Slides/rooks.pdf)：
 
+- KTT [区间加与最大非空子段和（KTT）](https://github.com/luanmenglei/BlueLagoonAlgoBook/blob/main/content/data-structures/KTT.h)：主书实现与接口；参考李白天《浅谈函数最值的动态维护》4.2.1。
+
 ## 条目对应来源
 
 - M01 普通矩阵乘法：
@@ -274,7 +276,7 @@
 
 - D08 区间开方＋点赋值＋区间和：V05
 
-- D09 区间加＋最大子段和：
+- D09 区间加＋最大子段和：KTT
 
 - D10 区间赋值／取负＋最大子段和：V01
 

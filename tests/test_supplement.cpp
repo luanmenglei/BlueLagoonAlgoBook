@@ -11,6 +11,7 @@
 #include "../content/supplement/SternBrocot.h"
 #include "../content/supplement/PolygonTools.h"
 #include "../content/supplement/ManhattanMST.h"
+#include "../content/graph/Kruskal.h"
 #include "../content/strings/BitsetLCS.h"
 
 i64 mst(int n, vector<tuple<i64, int, int>> e) {
@@ -330,7 +331,7 @@ int main() {
 				    abs(p[i].x - p[j].x) +
 				        abs(p[i].y - p[j].y),
 				    i, j);
-		CHECK(mst(n, manhattanMST(p)) == mst(n, all));
+		CHECK(kruskal(n, manhattanMST(p)).first == mst(n, all));
 	}
 	for (int it = 0; it < 200; it ++) {
 		double x = ri(0, 10);
