@@ -14,10 +14,10 @@
   "source_sha256": "ed2cf3909cd7e27683289aa295988b34e20aa9163d56701adacfcdea5087026f",
   "export_compiler": "XeLaTeX",
   "pdf_pages": 31,
-  "pdf_sha256": "72fcd3b9676d204eb4aaf8faaccfbd4367c90146b90cb2a822cd1868c3fc3cc1",
-  "tex_sha256": "66a346490eebdf8dd9939664186c590204834ca233a6c09a64791177676b4021",
+  "pdf_sha256": "0b0258b7e7265d6efe7897a5ce5385eea410feafa8b74c75c65c297514ed8325",
+  "tex_sha256": "fccaffdb4ff92a52a43b24893510e4fcaadd41f2ba19cd791b8c588e3bdc1b41",
   "rendered_pages": 31,
-  "visual_review": "All pages rendered and reviewed in overview. D09 on page 11 inspected at reading scale.",
+  "visual_review": "2026-12-03 color edition: reviewed all 31 pages in overview and inspected entry D09 at reading scale.",
   "layout_warning_count": 0,
   "font_warnings": [
     "xeCJK used its default fallback for the CJK monospace family. No missing characters reported."
@@ -27,5 +27,6 @@
   "pdf_internal_links": 325,
   "pdf_shape_index_references": 162,
   "pdf_page_targets_match_aux": true,
-  "pdf_title_and_body_text_present": true
+  "pdf_title_and_body_text_present": true,
+  "print_theme_sha256": "2d9e998e57820b2df70fa69a680e13bf23f12b92e4a405a69dfac035f43fd34e"
 }

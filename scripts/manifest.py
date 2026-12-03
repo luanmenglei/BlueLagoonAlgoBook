@@ -14,6 +14,7 @@ def source_manifest():
 
 def print_manifest():
     paths=[ROOT/'BlueLagoon.tex',ROOT/'book.json',ROOT/'third_party/attribution.json',ROOT/'requirements.txt']
+    paths += [ROOT/'pattern-dictionary/print-theme.json', ROOT/'pattern-dictionary/scripts/print_theme.py']
     paths+=list((ROOT/'tex').glob('*.tex'))
     paths+=[ROOT/'scripts'/p for p in ('build.py','hash.py','typeset.py','metadata.py','selection.py','print_entry.py')]
     paths+=list((ROOT/'content').rglob('*'))

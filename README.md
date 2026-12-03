@@ -73,6 +73,16 @@ python3 scripts/pack.py         # 打包到 ../BlueLagoon.zip
 
 如果编译器不叫 `g++`，用 `python3 scripts/verify.py --compiler g++-16` 指定。也可使用 `make check pdf`；Windows 提供 `build.ps1`。
 
+### 一键生成两册彩印版
+
+安装上面的构建依赖后，在仓库根目录运行：
+
+```bash
+python3 scripts/color_print.py
+```
+
+这条命令生成[主书](output/BlueLagoon.pdf)和[模式字典](pattern-dictionary/dictionary.pdf)，自动核对书签页码、内部链接和实际印出的颜色；缺少有效的完整算法验证报告时会先重新验证。蓝色标题用于定位条目，主书用浅底标出使用约定，紫色标出复杂度，字典用棕橙色加粗关键条件。彩打选 A4、实际大小、双面长边翻转。
+
 ## 代码入书的要求
 
 **每个 `content/**/*.h` 都必须有对应的运行测试，包括暂未印入书中的代码。** 新增或修改模板时：

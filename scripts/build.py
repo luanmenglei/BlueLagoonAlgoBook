@@ -44,7 +44,11 @@ def compile_pdf():
             stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding='utf-8',errors='replace')
         (ROOT/'build/xelatex-console.log').write_text(p.stdout,encoding='utf-8')
         if p.returncode:raise SystemExit(p.stdout[-5000:])
-    pdf=ROOT/'output/BlueLagoon.pdf';shutil.copyfile(ROOT/'build/BlueLagoon.pdf',pdf)
+    return ROOT/'build/BlueLagoon.pdf'
+
+
+def publish_pdf(source):
+    pdf=ROOT/'output/BlueLagoon.pdf';shutil.copyfile(source,pdf)
     write_json(ROOT/'output/build.json',dict(inputs=print_manifest(),pdf_sha256=hashlib.sha256(pdf.read_bytes()).hexdigest()))
 
 def main():
@@ -53,7 +57,7 @@ def main():
     if args.tex_only:
         print(f'Prepared {count} imports; maintained TeX files were not overwritten')
         return
-    compile_pdf()
+    publish_pdf(compile_pdf())
     print(f'Built {ROOT/"output/BlueLagoon.pdf"}: {count} entries, {headers} code files')
 
 if __name__=='__main__':main()

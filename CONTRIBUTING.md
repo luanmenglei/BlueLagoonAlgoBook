@@ -125,6 +125,20 @@ python3 scripts/pack.py                           # 生成 ../BlueLagoon.zip
 
 短码忽略注释和字符串外空白，保留 token 边界，只用于抄写核对；不验证依赖，也不证明算法等价。`output/coverage.json` 记录本次构建中各代码条目对应的本地测试组。
 
+## 彩印主题
+
+两册共用 [print-theme.json](pattern-dictionary/print-theme.json)。主题放在字典目录中，方便单独复制字典后继续构建。修改六位 RGB 色值即可换色；正文色在白纸上、约定文字在浅底上的对比度至少为 4.5∶1。
+
+| 颜色角色 | 印刷用途 |
+| --- | --- |
+| Heading | 章节和算法标题、C++ 控制关键字 |
+| Accent | 功能、调用和依赖标签、C++ 类型与函数、字典检索词 |
+| Condition / Tint | 主书约定标签及其浅色底纹、字典正文中的重点短语；字符串使用同一文字色 |
+| Complexity | 主书复杂度标签和量级公式、C++ 数字与预处理指令 |
+| Comment / Ink | 代码注释与普通代码 |
+
+新增算法沿用现有头注解，字典沿用 `keywords` 和 `highlights`。构建器将这些语义字段和 C++ 词法标记自动映射到配色。项目根目录执行 `python scripts/color_print.py`，会在两册均通过检查后更新正式 PDF，并写出 `build/color-print/checks.json`。其中记录每册页数、条目数、内部链接数、实印文字颜色统计及 PDF 指纹。推送 main 或提交 PR 时，同一命令也在 GitHub Actions 上运行。
+
 ## 发布与来源
 
 GitHub Actions 在 main 分支 push、pull request 和手动触发时运行；开发分支 push 由 PR 事件验证，避免同一提交重复构建。尚未开 PR 的分支可以手动运行。
@@ -133,7 +147,7 @@ GitHub Actions 在 main 分支 push、pull request 和手动触发时运行；�
 
 测试任务总时限为 10 分钟，其中完整验证步骤上限 8 分钟；排版任务总时限为 15 分钟，其中依赖安装上限 8 分钟、PDF 构建上限 3 分钟。TeX 安装使用 Ubuntu 官方主镜像替换 runner 中的 Azure 镜像，APT 网络等待设为 30 秒、最多重试 2 次。网络或软件源异常仍可能失败，但不会一直等到原来的 30 分钟总上限；失败后检查步骤日志和诊断附件。
 
-`BlueLagoon-print` 附件包括打印文件和验证报告，`BlueLagoon-portable` 包括便携源码包；排版诊断附件还保留 `apt-install.log`，方便区分依赖下载、字体和排版问题。
+`BlueLagoon-print` 附件包括两册彩印 PDF、印刷检查结果和算法验证报告，`BlueLagoon-portable` 包括便携源码包；排版诊断附件还保留 `apt-install.log`，方便区分依赖下载、字体和排版问题。
 
 `output/BlueLagoon.pdf` 是提交的打印快照；需要更新它时，先完整验证、构建并检查页面。报告、生成的 JSON 和排版中间文件不进入 Git。只改速查文档或排版时，若已有与当前代码一致的完整报告，可以直接重建；新 clone 仍须先验证。
 

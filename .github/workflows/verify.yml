@@ -98,9 +98,9 @@ jobs:
             fonts-noto-cjk lmodern tex-gyre fonts-texgyre fonts-texgyre-math \
             2>&1 | tee -a build/apt-install.log
           fc-cache -f
-      - name: Generate PDF
-        timeout-minutes: 3
-        run: python scripts/build.py
+      - name: Build and check both color PDFs
+        timeout-minutes: 5
+        run: python scripts/color_print.py
       - name: Package portable notebook
         timeout-minutes: 2
         run: |
@@ -112,6 +112,8 @@ jobs:
           name: BlueLagoon-print
           path: |
             output/
+            pattern-dictionary/dictionary.pdf
+            build/color-print/checks.json
             tests/report.json
             build/xelatex-console.log
           if-no-files-found: error

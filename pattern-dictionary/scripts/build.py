@@ -2,7 +2,11 @@
 """Build the standalone pattern dictionary from its single maintained JSON source."""
 from pathlib import Path
 import argparse,json,re,shutil,subprocess
+from print_theme import load_palette, tex_palette
 R=Path(__file__).resolve().parents[1]
+def write_source(path, body):
+ path.write_text(body,encoding='utf-8',newline='\n')
+
 def plain(s):
  e={'\\':r'\textbackslash{}','&':r'\&','%':r'\%','$':r'\$','#':r'\#','_':r'\_','{':r'\{','}':r'\}','~':r'\textasciitilde{}','^':r'\textasciicircum{}'}
  return ''.join(e.get(c,c)for c in s)
@@ -14,7 +18,7 @@ def rich(s,highlights=(),md=False):
   if not pat:out.append(part if md else plain(part));continue
   last=0
   for m in re.finditer(pat,part):
-   out.append(part[last:m.start()] if md else plain(part[last:m.start()]));out.append('**'+m[0]+'**' if md else r'\textbf{'+plain(m[0])+'}');last=m.end()
+   out.append(part[last:m.start()] if md else plain(part[last:m.start()]));out.append('**'+m[0]+'**' if md else r'\keyphrase{'+plain(m[0])+'}');last=m.end()
   out.append(part[last:] if md else plain(part[last:]))
  return ''.join(out)
 def linked(cid):return r'\hyperref['+cid+']{'+cid+r'\,(\pageref*{'+cid+r'})}'
@@ -27,7 +31,7 @@ def make_tables(d):
   if x.get('algorithm'):out+=[rich(x['algorithm'])+r'\par\vspace{8pt}']
   md+=['### '+x['title'],x['notation'],'\n'.join(['| '+' | '.join(x['columns'])+' |','| '+' | '.join(['---']*len(x['columns']))+' |']+['| '+' | '.join(row)+' |'for row in x['rows']]),x['boundary'],x.get('algorithm','')]
  c=t['chain_detail'];out+=[r'\vspace{5pt}\textbf{\color{Accent}任意定向链：可直接还原的卷积递推}\par',rich(c['definition'])+r'\par',rich(c['recurrence'])+r'\par',rich(c['cdq']),r'\endgroup'];md+=['### 任意定向链：卷积递推',c['definition'],c['recurrence'],c['cdq']]
- (R/'source/tables.tex').write_text('\n'.join(out)+'\n');(R/'source/tables.md').write_text('\n\n'.join(md)+'\n')
+ write_source((R/'source/tables.tex'),'\n'.join(out)+'\n');write_source((R/'source/tables.md'),'\n\n'.join(md)+'\n')
 
 def build(tex_path=None):
  d=json.loads((R/'source/entries.json').read_text());cards=d['cards'];by={c['id']:c for c in cards};indexes=d['shape_index'];order='MDNCQI';make_tables(d)
@@ -44,7 +48,8 @@ def build(tex_path=None):
 \IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont[AutoFakeBold=2]{Noto Serif CJK SC}}{\IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}}}
 \usepackage[top=16mm,bottom=15mm,left=14mm,right=14mm,headheight=12pt,headsep=3mm,footskip=7mm]{geometry}
 \usepackage{fancyhdr,lastpage,xcolor,needspace,hyperref,booktabs,tabularx,array}
-\definecolor{Accent}{HTML}{244A53}\colorlet{Teal}{Accent}\definecolor{Muted}{HTML}{4B5960}\definecolor{Rule}{HTML}{CBD3D6}
+PALETTE
+\colorlet{Accent}{BLAccent}\colorlet{Teal}{Accent}\definecolor{Muted}{HTML}{4B5960}\definecolor{Rule}{HTML}{CBD3D6}
 \hypersetup{hidelinks,pdftitle={TITLE},pdfauthor={BlueLagoon}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\scriptsize BlueLagooon 常见题目模式字典}
@@ -54,11 +59,12 @@ def build(tex_path=None):
 \renewcommand{\headrulewidth}{.35pt}
 \raggedbottom
 \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\setlength{\emergencystretch}{3em}\tolerance=3000
-\newcommand{\grouphead}[1]{\needspace{7\baselineskip}\par\vspace{7pt}{\large\bfseries #1}\par\vspace{5pt}}
-\newcommand{\entry}[4]{\begin{minipage}{\linewidth}{\fontsize{9.5}{12}\selectfont\bfseries\color{Accent}#3}\hfill{\bfseries #1}\par\vspace{3pt}{\fontsize{11.5}{15}\selectfont\bfseries #2}\par\vspace{3pt}#4\end{minipage}\par\vspace{6pt}{\color{Rule}\hrule}\vspace{7pt}}
+\newcommand{\keyphrase}[1]{\textcolor{BLCondition}{\textbf{#1}}}
+\newcommand{\grouphead}[1]{\needspace{7\baselineskip}\par\vspace{7pt}{\large\bfseries\color{BLHeading}#1}\par\vspace{5pt}}
+\newcommand{\entry}[4]{\begin{minipage}{\linewidth}{\fontsize{9.5}{12}\selectfont\bfseries\color{Accent}#3}\hfill{\bfseries #1}\par\vspace{3pt}{\fontsize{11.5}{15}\selectfont\bfseries\color{BLHeading}#2}\par\vspace{3pt}#4\end{minipage}\par\vspace{6pt}{\color{Rule}\hrule}\vspace{7pt}}
 \begin{document}\fontsize{10.5}{15}\selectfont
-'''.replace('TITLE',d['title']).replace('DATE',d['date']).replace('COUNT',str(len(cards)))
- parts=[pre,r'{\fontsize{18}{23}\selectfont\bfseries BlueLagooon常见题目模式字典\\+图灵奖速查表}\par\vspace{8pt}',r'\textbf{从模糊题面找到精确模型。}先按下方关键词找编号，再核对正文中加粗的约束与区别；括号内为页码。关键词仅作入口，不能代替适用条件。\par\vspace{5pt}',r'复杂度按赛场常用精确实现，数值按机器字／模数运算；$w$ 为机器字长。全文不依赖外部题号。\par\vspace{7pt}']
+'''.replace('PALETTE',tex_palette(load_palette())).replace('TITLE',d['title']).replace('DATE',d['date']).replace('COUNT',str(len(cards)))
+ parts=[pre,r'{\fontsize{18}{23}\selectfont\bfseries\color{BLHeading} BlueLagooon常见题目模式字典\\+图灵奖速查表}\par\vspace{8pt}',r'\textbf{从模糊题面找到精确模型。}先按下方关键词找编号，再核对正文中加粗的约束与区别；括号内为页码。关键词仅作入口，不能代替适用条件。\par\vspace{5pt}',r'复杂度按赛场常用精确实现，数值按机器字／模数运算；$w$ 为机器字长。全文不依赖外部题号。\par\vspace{7pt}']
  sections={s['code']:s for s in d['sections']}
  parts.append(r'\textbf{分区：}\quad'+r'\quad'.join(r'\hyperref[sec'+s+']{'+s+' '+{'M':'矩阵','D':'数据结构','N':'一般难题','C':'计数','Q':'背包与瓶颈','I':'信息论'}[s]+r'\,(\pageref*{sec'+s+r'})}'for s in order)+r'\par')
  parts.append(r'')
@@ -94,7 +100,7 @@ def build(tex_path=None):
   if s=='C':
    parts+=[r'\clearpage\phantomsection\label{tables}\pdfbookmark[0]{计数计算表}{tables}\grouphead{C 计数计算表与链递推}',(R/'source/tables.tex').read_text(),r'\clearpage']
  parts+=[r'\end{document}']
- (Path(tex_path)if tex_path else R/'dictionary.tex').write_text('\n'.join(parts)+'\n')
+ write_source((Path(tex_path)if tex_path else R/'dictionary.tex'),'\n'.join(parts)+'\n')
  md=['# '+d['title'],str(len(cards))+' 条 · 单列阅读版 · '+d['date'],'先用检索词定位，再核对正文的精确条件。**检索词可以宽泛，算法适用条件不能宽泛。**','## 从题面找模型']
  for g in indexes:
   md+=['### '+g['group']]+['- **'+title+'**：'+'、'.join('['+cid+' '+by[cid]['title']+'](#'+cid.lower()+')'for cid in ids)for title,ids in g['items']]
@@ -116,15 +122,15 @@ def build(tex_path=None):
       if group['id']=='feasibility':md+=['- **'+row['model']+'**：'+row['structure']+'；'+row['complexity']for row in d['counting_overview']]
    md+=['<a id="'+c['id'].lower()+'"></a>','**检索：'+' · '.join(c['keywords'])+'**','### '+c['id']+' '+c['title'],rich(c['text'],c['highlights'],md=True)]
   if s=='C':md+=[(R/'source/tables.md').read_text()]
- (R/'dictionary.md').write_text('\n\n'.join(md)+'\n')
+ write_source((R/'dictionary.md'),'\n\n'.join(md)+'\n')
  deriv=['# 计数条目的公式与推导','正文以对象、转化和操作步骤为主；本文件保留长公式供维护时核对。']
  for c in cards:
   if c.get('derivation'):deriv+=['## '+c['id']+' '+c['title'],c['derivation']]
- (R/'research/derivations.md').write_text('\n\n'.join(deriv)+'\n')
+ write_source((R/'research/derivations.md'),'\n\n'.join(deriv)+'\n')
  refs=['# 来源记录','外部题号与链接只在此记录及网页来源折叠栏中保留。']
  for r in d['references']:refs+=['- '+r['id']+' '+('['+r['title']+']('+r['url']+')'if r.get('url')else r['title'])+'：'+r.get('detail','')]
  refs+=['## 条目对应来源']+['- '+c['id']+' '+c['title']+'：'+', '.join(c['sources'])for c in cards]
- (R/'research/sources.md').write_text('\n\n'.join(refs)+'\n')
+ write_source((R/'research/sources.md'),'\n\n'.join(refs)+'\n')
  print(f'Generated Markdown, the selected TeX source, and research notes; {len(cards)} entries.')
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--pdf',action='store_true');ap.add_argument('--tex-path');args=ap.parse_args();build(args.tex_path)

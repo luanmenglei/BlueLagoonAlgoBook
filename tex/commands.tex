@@ -14,8 +14,11 @@
   \needspace{5\baselineskip}%
   \subsection{#1}\label{#2}%
 }
-\newcommand{\blfield}[2]{%
-  \noindent\textbf{#1：}#2\par
+\newcommand{\blfield}[3][BLAccent]{%
+  \noindent\textcolor{#1}{\textbf{#2：}}#3\par
+}
+\newcommand{\blcondition}[1]{%
+  \noindent{\setlength{\fboxsep}{0pt}\colorbox{BLTint}{\textcolor{BLCondition}{\textbf{约定：}}}}#1\par
 }
 \newcommand{\blprovenance}[2]{%
   \noindent{\scriptsize #1\hfill\texttt{#2}}\par\smallskip

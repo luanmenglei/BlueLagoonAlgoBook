@@ -1,16 +1,33 @@
 """Print-focused C++ highlighting and explicit Markdown math support."""
 import re
+import sys
+from pathlib import Path
 from pygments import format as pygments_format
 from pygments.lexers import CppLexer
 from pygments.formatters import LatexFormatter
 from pygments.style import Style
 from pygments.token import Token,Keyword,Comment,String,Number,Name,Operator
 
+# The standalone dictionary ships the same palette with its build tools.
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'pattern-dictionary' / 'scripts'))
+from print_theme import load_palette, tex_palette
+
+COLORS = load_palette()
+
+
 class PrintStyle(Style):
     background_color='#ffffff'
-    styles={Token:'#111111',Keyword:'bold #18354d',Comment:'italic #505050',
-            Comment.Preproc:'#35503b',String:'#703728',Number:'#403468',
-            Name.Function:'bold #18354d',Operator:'#111111'}
+    styles = {
+        Token: '#' + COLORS['Ink'],
+        Keyword: 'bold #' + COLORS['Heading'],
+        Keyword.Type: 'bold #' + COLORS['Accent'],
+        Name.Function: 'bold #' + COLORS['Accent'],
+        Comment: 'italic #' + COLORS['Comment'],
+        Comment.Preproc: 'noitalic #' + COLORS['Complexity'],
+        String: '#' + COLORS['Condition'],
+        Number: '#' + COLORS['Complexity'],
+        Operator: '#' + COLORS['Ink'],
+    }
 
 FORMATTER=LatexFormatter(style=PrintStyle,commandprefix='BL',nowrap=True)
 
@@ -22,7 +39,8 @@ def highlighted_code(body):
         raise ValueError('Highlighting lexer altered the printed source')
     return pygments_format(tokens,FORMATTER)
 
-def style_definitions():return FORMATTER.get_style_defs()
+def style_definitions():
+    return tex_palette(COLORS) + '\n' + FORMATTER.get_style_defs()
 
 def tex(s):
     d={'\\':r'\textbackslash{}','{':r'\{','}':r'\}',
@@ -63,5 +81,5 @@ def complexity(text):
         expr=re.sub(r'\b(ceil|depth|modulus|pivot|mod)\b',r'\\operatorname{\1}',expr)
         expr=re.sub(r'[\u4e00-\u9fff]+',lambda m:r'\text{'+m[0]+'}',expr)
         expr=expr.replace('*',r'\cdot ')
-        parts.append(r'$\mathcal{O}\bigl('+expr+r'\bigr)$');at=end
+        parts.append(r'{\color{BLComplexity}$\mathcal{O}\bigl('+expr+r'\bigr)$}');at=end
     return ''.join(parts)

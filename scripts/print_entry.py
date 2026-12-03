@@ -19,8 +19,13 @@ def render_entry(root,e,labels,tested):
     for d in deps:
         if d not in labels:raise ValueError(f'{e["path"]}: dependency is not printed: {d}')
     for caption,field in [('功能','purpose'),('约定','note'),('调用','usage')]:
-        if e.get(field):lines.append(r'\blfield{'+caption+'}{'+prose(e[field])+'}')
-    lines.append(r'\blfield{复杂度}{'+complexity(e['complexity'])+'}')
+        if not e.get(field):
+            continue
+        if field == 'note':
+            lines.append(r'\blcondition{'+prose(e[field])+'}')
+        else:
+            lines.append(r'\blfield{'+caption+'}{'+prose(e[field])+'}')
+    lines.append(r'\blfield[BLComplexity]{复杂度}{'+complexity(e['complexity'])+'}')
     if deps:lines.append(r'\blfield{依赖}{'+', '.join(r'\S\ref{'+labels[d]+'}' for d in deps)+r'（递归收齐依赖）。}')
     tag='本地回归／对拍' if e['path'] in tested else '独立编译'
     repo=e.get('upstream')
