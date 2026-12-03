@@ -1,9 +1,9 @@
 /**
  * @title 莫队／静态区间查询
  * @brief 重排离线区间查询，通过两端加入／删除元素维护答案。
- * @note 查询半开区间 [l,r)，id 必须为 0..q-1 的排列。初始统计为空；add/del 接收下标，read(id) 保存当前答案。仅适用于两端插删均可维护的状态。
+ * @note 查询半开区间 [l,r)，id 必须为 0..q-1 的排列。初始统计为空；add/del 接收下标，read(id) 保存当前答案。仅适用于两端插删均可维护且与加入方向无关的状态。结束保留最后处理区间。
  * @usage `qs={{0,3,0},{1,4,1}};`；`mo(n,qs,add,del,read);`；三个回调分别加入下标、删除下标、保存答案。
- * @time O((n+q) sqrt(n)) 次状态操作
+ * @time O(q log q) 排序，O((n+q) sqrt(n)) 次状态操作
  * @depends contest/Base.h
  * @author BlueLagoon
  * @source BlueLagoon implementation; standard algorithm
