@@ -49,7 +49,6 @@ LaTeX 组织参考 [KACTL 的维护说明](https://github.com/kth-competitive-pr
 | `contest/RandomHash.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `contest/Template.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/Cartesian.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
-| `data-structures/Centroid.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/DSU.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/DynamicBitset.h` | BlueLagoon | 分字存储、跨字移位与置位枚举 | CC0-1.0 |
 | `data-structures/Fenwick.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
@@ -58,8 +57,6 @@ LaTeX 组织参考 [KACTL 的维护说明](https://github.com/kth-competitive-pr
 | `data-structures/LCT.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/LiChao.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/LineContainer.h` | Simon Lindholm; BlueLagoon adaptation | [kactl](https://github.com/kth-competitive-programming/kactl/blob/27faa89f9b47e5fa4578eadea6122b59da544052/content/data-structures/LineContainer.h) | CC0 |
-| `data-structures/Persistent.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
-| `data-structures/SegmentTree.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/SparseTable.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/Treap.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
 | `data-structures/OrderedTreap.h` | BlueLagoon | BlueLagoon implementation; standard algorithm | CC0-1.0 |
@@ -176,3 +173,11 @@ LaTeX 组织参考 [KACTL 的维护说明](https://github.com/kth-competitive-pr
 ## 2026-10-18 FWT／FMT 公式速查
 
 `algebra/TransformsGuide.md` 按已有实现整理变换定义、逆变换、蝶形与正交补说明；子集卷积的分层 Zeta／Möbius 方法参考 Björklund、Husfeldt、Kaski、Koivisto 的 [Fourier meets Möbius: fast subset convolution](https://arxiv.org/abs/cs/0611101)。说明为自行撰写，没有导入论文源码。
+
+莫队新增部分为 BlueLagoon 独立实现，算法概念核对参考 [OI Wiki：回滚莫队](https://oi.wiki/misc/rollback-mo-algo/)、[带修改莫队](https://oi.wiki/misc/modifiable-mo-algo/)、[莫队二次离线](https://oi.wiki/misc/mo-algo-secondary-offline/)，未复制其代码或正文。
+
+| 新增文件 | 作者 | 实现 | 许可证 |
+|---|---|---|---|
+| `supplement/MoRollback.h` | BlueLagoon | 独立实现标准算法 | CC0-1.0 |
+| `supplement/MoWithUpdates.h` | BlueLagoon | 独立实现标准算法 | CC0-1.0 |
+| `supplement/MoSecondary.h` | BlueLagoon | 独立实现标准算法 | CC0-1.0 |
