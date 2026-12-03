@@ -131,10 +131,12 @@ python3 scripts/pack.py                           # 生成 ../BlueLagoon.zip
 
 | 颜色角色 | 印刷用途 |
 | --- | --- |
-| Heading | 章节和算法标题、C++ 控制关键字 |
-| Accent | 功能、调用和依赖标签、C++ 类型与函数、字典检索词 |
-| Condition / Tint | 主书约定标签及其浅色底纹、字典正文中的重点短语；字符串使用同一文字色 |
-| Complexity | 主书复杂度标签和量级公式、C++ 数字与预处理指令 |
+| Heading | 章节和算法标题 |
+| Accent | 功能、调用和依赖标签、字典检索词 |
+| Condition / Tint | 主书约定标签及其浅色底纹、字典正文中的重点短语 |
+| Complexity | 主书复杂度标签和量级公式 |
+| CodeControl / CodeType | 蓝色加粗的控制词；深灰色的声明词与类型 |
+| CodeLiteral / CodeFunction | 酒红色的数字、字符串、布尔与空指针字面量；青绿色的函数名与形如 f(...) 的调用 |
 | Comment / Ink | 代码注释与普通代码 |
 
 新增算法沿用现有头注解，字典沿用 `keywords` 和 `highlights`。构建器将这些语义字段和 C++ 词法标记自动映射到配色。项目根目录执行 `python scripts/color_print.py`，会在两册均通过检查后更新正式 PDF，并写出 `build/color-print/checks.json`。其中记录每册页数、条目数、内部链接数、实印文字颜色统计及 PDF 指纹。推送 main 或提交 PR 时，同一命令也在 GitHub Actions 上运行。

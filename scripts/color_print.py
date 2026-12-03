@@ -76,7 +76,8 @@ def main():
                              (ROOT / 'build/BlueLagoon.aux').read_text(encoding='utf-8')))
     main_pages = [int(labels['code:' + re.sub(r'[^a-zA-Z0-9]', '-', entry['path'])])
                   for chapter in chapters for entry in chapter['entries']]
-    main_check = inspect_pdf(main_pdf, main_pages, ['Heading', 'Accent', 'Condition', 'Complexity'])
+    main_check = inspect_pdf(main_pdf, main_pages, ['Heading', 'Accent', 'Condition', 'Complexity',
+                                                     'CodeControl', 'CodeLiteral', 'CodeFunction'])
 
     tex = PROOF / 'dictionary.tex'
     subprocess.run([sys.executable, '-X', 'utf8', str(DICTIONARY / 'scripts/build.py'),

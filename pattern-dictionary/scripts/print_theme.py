@@ -15,7 +15,8 @@ def luminance(color):
 
 def load_palette():
     colors = json.loads(THEME.read_text(encoding='utf-8'))
-    roles = {'Heading', 'Accent', 'Condition', 'Complexity', 'Comment', 'Ink', 'Tint'}
+    roles = {'Heading', 'Accent', 'Condition', 'Complexity', 'Comment', 'Ink', 'Tint',
+             'CodeControl', 'CodeLiteral', 'CodeFunction', 'CodeType'}
     if set(colors) != roles or not all(re.fullmatch(r'[A-Fa-f0-9]{6}', x) for x in colors.values()):
         raise ValueError(f'{THEME.name}: expected {sorted(roles)}, each with six hex digits')
     for role in sorted(roles - {'Tint'}):

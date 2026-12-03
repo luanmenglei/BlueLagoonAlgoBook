@@ -81,7 +81,7 @@ python3 scripts/pack.py         # 打包到 ../BlueLagoon.zip
 python3 scripts/color_print.py
 ```
 
-这条命令生成[主书](output/BlueLagoon.pdf)和[模式字典](pattern-dictionary/dictionary.pdf)，自动核对书签页码、内部链接和实际印出的颜色；缺少有效的完整算法验证报告时会先重新验证。蓝色标题用于定位条目，主书用浅底标出使用约定，紫色标出复杂度，字典用棕橙色加粗关键条件。彩打选 A4、实际大小、双面长边翻转。
+这条命令生成[主书](output/BlueLagoon.pdf)和[模式字典](pattern-dictionary/dictionary.pdf)，自动核对书签页码、内部链接和实际印出的颜色；缺少有效的完整算法验证报告时会先重新验证。蓝色标题用于定位条目，主书用浅底标出使用约定，紫色标出复杂度，字典用棕橙色加粗关键条件。代码单独配色，控制词用蓝色，字面量用酒红色，函数用青绿色。彩打选 A4、实际大小、双面长边翻转。
 
 ## 代码入书的要求
 

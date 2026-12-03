@@ -19,22 +19,49 @@ class PrintStyle(Style):
     background_color='#ffffff'
     styles = {
         Token: '#' + COLORS['Ink'],
-        Keyword: 'bold #' + COLORS['Heading'],
-        Keyword.Type: 'bold #' + COLORS['Accent'],
-        Name.Function: 'bold #' + COLORS['Accent'],
+        Keyword: '#' + COLORS['CodeType'],
+        Keyword.Control: 'bold #' + COLORS['CodeControl'],
+        Name.Function: '#' + COLORS['CodeFunction'],
+        Name.Constant: '#' + COLORS['CodeLiteral'],
         Comment: 'italic #' + COLORS['Comment'],
-        Comment.Preproc: 'noitalic #' + COLORS['Complexity'],
-        String: '#' + COLORS['Condition'],
-        Number: '#' + COLORS['Complexity'],
+        Comment.Preproc: 'noitalic #' + COLORS['CodeType'],
+        String: '#' + COLORS['CodeLiteral'],
+        Number: '#' + COLORS['CodeLiteral'],
         Operator: '#' + COLORS['Ink'],
     }
 
 FORMATTER=LatexFormatter(style=PrintStyle,commandprefix='BL',nowrap=True)
 
+CONTROL_WORDS = set('if else switch case default for while do break continue return goto '
+                    'try catch throw co_await co_return co_yield'.split())
+LITERAL_WORDS = {'true', 'false', 'nullptr', 'NULL'}
+INTEGER_ALIASES = {'i64', 'u64', 'i128', 'u128', 'size_t'}
+
+
+def print_tokens(tokens):
+    # Scan backwards so each name can see the next non-comment token in O(1).
+    following = ''
+    result = []
+    for kind, value in reversed(tokens):
+        if kind in Keyword and value in CONTROL_WORDS:
+            kind = Keyword.Control
+        elif kind in Name or kind in Keyword:
+            if value in LITERAL_WORDS:
+                kind = Name.Constant
+            elif value in INTEGER_ALIASES:
+                kind = Keyword.Type
+            elif kind is Name and following == '(':
+                kind = Name.Function
+        result.append((kind, value))
+        if value.strip() and kind not in Comment:
+            following = value
+    return list(reversed(result))
+
+
 def highlighted_code(body):
     # expandtabs(4) makes source alignment independent of the PDF verbatim engine.
     expanded=body.expandtabs(4)
-    tokens=list(CppLexer(stripnl=False,ensurenl=False).get_tokens(expanded))
+    tokens=print_tokens(list(CppLexer(stripnl=False,ensurenl=False).get_tokens(expanded)))
     if ''.join(value for _,value in tokens)!=expanded:
         raise ValueError('Highlighting lexer altered the printed source')
     return pygments_format(tokens,FORMATTER)
