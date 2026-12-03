@@ -14,8 +14,8 @@
   "source_sha256": "ed2cf3909cd7e27683289aa295988b34e20aa9163d56701adacfcdea5087026f",
   "export_compiler": "XeLaTeX",
   "pdf_pages": 31,
-  "pdf_sha256": "1629214e5253fb61e875bdf7c3c871264fece745e66d2a8d3d86e17ddb986ce0",
-  "tex_sha256": "08eaac3511aa0606f93dde75f777819c1a8b0c7f5afa539146853eef74a7a34a",
+  "pdf_sha256": "d35cf43f8c09ff6a1491fe6fa4a9e2a311943db45a06216ec532538c045e04d3",
+  "tex_sha256": "ed131a9a41f64e713823ab2a00a2d17d376c79f97ef9878932937f578fd8c7e7",
   "rendered_pages": 31,
   "visual_review": "2026-12-03 color edition: reviewed all 31 pages in overview and inspected entry D09 at reading scale.",
   "layout_warning_count": 0,
@@ -28,5 +28,5 @@
   "pdf_shape_index_references": 162,
   "pdf_page_targets_match_aux": true,
   "pdf_title_and_body_text_present": true,
-  "print_theme_sha256": "9b4edf1e8fff193c579151838774ce171a9ac99c967f0db0c20eb59a85d7b65a"
+  "print_theme_sha256": "628e332baa5e8ca20795e6b88b721e2a1559463a78ad6fca3640ae1b2a0b9c08"
 }
